@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "node --watch src/index.ts",
+    "build": "npm --prefix ../frontend ci --include=dev && npm --prefix ../frontend run build",
     "start": "node src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
