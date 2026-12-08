@@ -1,0 +1,148 @@
+{
+  "wallet": "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL",
+  "probedAt": "2026-12-07T23:07:21.378Z",
+  "baseUrl": "https://data.velocity.exchange",
+  "accounts": [
+    {
+      "accountId": "48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct",
+      "subAccountId": 0,
+      "name": "Main Account"
+    }
+  ],
+  "subaccounts": [
+    {
+      "accountId": "48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct",
+      "name": "Main Account",
+      "subAccountId": 0,
+      "monthsWithTrades": [
+        "2026-12",
+        "2026-11",
+        "2026-10"
+      ],
+      "trades": 642,
+      "funding": 2231,
+      "liquidations": 0,
+      "positions": 60,
+      "snapshots": 64,
+      "earliestTradeTs": 1791134355,
+      "latestTradeTs": 1796653501,
+      "earliestTradeIso": "2026-10-04T17:19:15Z",
+      "latestTradeIso": "2026-12-07T14:25:01Z",
+      "files": [
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/positions-1.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/positions-2.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/positions-3.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/snapshots.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-12.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/funding-2026-12.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/liquidations-2026-12.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-11.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/funding-2026-11.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/liquidations-2026-11.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-10.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/funding-2026-10.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/liquidations-2026-10.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-09.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-08.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-07.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-06.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-05.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/trades-2026-04.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/candles-SOL-PERP-1m-2026-12-07.json",
+        "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL\\48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct/summary.json"
+      ],
+      "errors": []
+    }
+  ],
+  "earliestTradeTs": 1791134355,
+  "earliestTradeIso": "2026-10-04T17:19:15Z",
+  "eraProbe": [
+    {
+      "date": "2026/12/01",
+      "status": 200,
+      "records": 19
+    },
+    {
+      "date": "2026/10/01",
+      "status": 200,
+      "records": 23
+    },
+    {
+      "date": "2026/08/01",
+      "status": 200,
+      "records": 4
+    },
+    {
+      "date": "2026/07/10",
+      "status": 200,
+      "records": 26
+    },
+    {
+      "date": "2026/07/06",
+      "status": 200,
+      "records": 13
+    },
+    {
+      "date": "2026/07/05",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2026/07/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2026/06/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2026/04/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2026/01/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2025/09/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2025/06/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2025/01/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2024/09/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2024/03/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2023/06/01",
+      "status": 200,
+      "records": 0
+    },
+    {
+      "date": "2022/06/01",
+      "status": 200,
+      "records": 0
+    }
+  ],
+  "earliestMarketDate": "2026/07/06",
+  "preApril2026Found": false
+}

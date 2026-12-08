@@ -1,0 +1,16 @@
+{
+  "name": "copyworthy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Solana wallet scoring app with a separate API backend and React frontend.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "preview": "npm run build && npm run start",
+    "lint": "npm --prefix frontend run lint",
+    "probe": "node scripts/probe.ts",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+  }
+}

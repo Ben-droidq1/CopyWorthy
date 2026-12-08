@@ -1,0 +1,133 @@
+.footer {
+  padding: 28px 0 32px;
+  border-top: 1px solid rgba(252, 246, 233, 0.16);
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.footer__logo {
+  display: inline-flex;
+  flex: none;
+}
+
+.footer .logo__word {
+  color: var(--paper-bright);
+}
+
+.footer .logo__beta {
+  color: rgba(252, 246, 233, 0.4);
+}
+
+.footer .logo {
+  color: var(--cobalt);
+}
+
+.footer__tagline {
+  padding-left: 20px;
+  border-left: 1px solid rgba(252, 246, 233, 0.18);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(252, 246, 233, 0.46);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer__nav a {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(252, 246, 233, 0.62);
+  transition: color 140ms ease;
+}
+
+.footer__nav a:hover {
+  color: var(--acid);
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: rgba(252, 246, 233, 0.4);
+  white-space: nowrap;
+}
+
+.footer__sep {
+  color: rgba(252, 246, 233, 0.25);
+}
+
+@media (max-width: 1000px) {
+  .footer__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .footer__nav {
+    justify-self: end;
+  }
+
+  .footer__legal {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding: 24px 0 28px;
+  }
+
+  .footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .footer__brand {
+    justify-content: space-between;
+  }
+
+  .footer__tagline {
+    font-size: 7.5px;
+    text-align: right;
+  }
+
+  .footer__nav {
+    justify-self: start;
+    gap: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(252, 246, 233, 0.14);
+    width: 100%;
+  }
+
+  .footer__legal {
+    grid-column: auto;
+    padding-top: 0;
+  }
+}

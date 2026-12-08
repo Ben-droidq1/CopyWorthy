@@ -1,0 +1,19 @@
+{
+  "accountId": "48bCa1vEDeeGnBHi6FS1T9ZnMCy1AbV7J66QmdAqB3ct",
+  "subAccountId": 0,
+  "name": "Main Account",
+  "monthsWithTrades": [
+    "2026-12",
+    "2026-11",
+    "2026-10"
+  ],
+  "trades": 642,
+  "funding": 2231,
+  "liquidations": 0,
+  "recentPositions": 60,
+  "earliestTradeTs": 1791134355,
+  "earliestTradeIso": "2026-10-04T17:19:15Z",
+  "latestTradeTs": 1796653501,
+  "latestTradeIso": "2026-12-07T14:25:01Z",
+  "errors": []
+}

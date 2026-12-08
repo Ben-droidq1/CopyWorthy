@@ -1,0 +1,87 @@
+[
+  {
+    "date": "2026/12/01",
+    "status": 200,
+    "records": 19
+  },
+  {
+    "date": "2026/10/01",
+    "status": 200,
+    "records": 23
+  },
+  {
+    "date": "2026/08/01",
+    "status": 200,
+    "records": 4
+  },
+  {
+    "date": "2026/07/10",
+    "status": 200,
+    "records": 26
+  },
+  {
+    "date": "2026/07/06",
+    "status": 200,
+    "records": 13
+  },
+  {
+    "date": "2026/07/05",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2026/07/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2026/06/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2026/04/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2026/01/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2025/09/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2025/06/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2025/01/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2024/09/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2024/03/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2023/06/01",
+    "status": 200,
+    "records": 0
+  },
+  {
+    "date": "2022/06/01",
+    "status": 200,
+    "records": 0
+  }
+]
