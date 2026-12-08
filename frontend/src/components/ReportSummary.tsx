@@ -4,11 +4,9 @@ import type { ScoredReport } from '../types'
 import {
   formatDateTime,
   formatPct,
-  formatSignedUsd,
   shortAddress,
 } from '../lib/format'
 import {
-  edgeTone,
   followerPnl,
   formatLeverage,
   sortFlagsBySeverity,
@@ -18,6 +16,7 @@ import {
 import { useApp } from '../store/AppStore'
 import { CopyButton } from './CopyButton'
 import { ArrowUpRightIcon, CheckIcon, PlusIcon } from './Icons'
+import { PnlBars } from './PnlBars'
 import { RankDelta } from './RankDelta'
 
 interface ReportSummaryProps {
@@ -54,8 +53,7 @@ export function ReportSummary({
 
   const trader = report.stats.pnl30d
   const follower = followerPnl(report)
-  const gap = follower - trader
-  const gapTone = edgeTone(report.copyability.edgeRetained)
+  const consistency = Math.round(report.subScores.consistency)
   const leverageTone =
     report.stats.avgLeverage >= 4
       ? 'bad'
@@ -124,15 +122,25 @@ export function ReportSummary({
         </div>
 
         <div className="rs-grade">
-          <div className="rs-grade__row">
-            <span className="rs-grade__letter" aria-label={`Grade ${report.grade}`}>
-              {report.grade}
-            </span>
-            <span className="rs-grade__score">
-              <strong>{report.score}</strong>
-              <span>/100</span>
+          <span className="rs-grade__label">Consistency</span>
+          <div
+            className="rs-grade__hero"
+            role="img"
+            aria-label={`Consistency score ${consistency} out of 100`}
+          >
+            <strong className="rs-grade__number" aria-hidden="true">
+              {consistency}
+            </strong>
+            <span className="rs-grade__outof" aria-hidden="true">
+              /100
             </span>
           </div>
+          <span className="rs-grade__overall">
+            <span className="rs-grade__chip" aria-label={`Grade ${report.grade}`}>
+              {report.grade}
+            </span>
+            {report.score} overall
+          </span>
           <span className="rs-grade__rank">
             {report.rank ? `#${report.rank} on the leaderboard` : 'Unranked wallet'}
             {report.rankDelta !== null && <RankDelta delta={report.rankDelta} />}
@@ -194,40 +202,11 @@ export function ReportSummary({
       </dl>
 
       <div className="rs-pnl">
-        <div className="rs-pnl__leg">
-          <span className="rs-pnl__label">Trader</span>
-          <strong
-            className={`rs-pnl__value ${trader >= 0 ? 'is-up' : 'is-down'}`}
-          >
-            {formatSignedUsd(trader)}
-          </strong>
-          <span className="rs-pnl__sub">{formatPct(report.stats.roi30d, true)} ROI</span>
-        </div>
-
-        <span className="rs-pnl__divider" aria-hidden="true" />
-
-        <div className="rs-pnl__leg">
-          <span className="rs-pnl__label">Follower</span>
-          <strong
-            className={`rs-pnl__value ${follower >= 0 ? 'is-up' : 'is-down'}`}
-          >
-            {formatSignedUsd(follower)}
-          </strong>
-          <span className="rs-pnl__sub">
-            {formatPct(report.copyability.copyRoi, true)} after drag
-          </span>
-        </div>
-
-        <span className={`rs-pnl__gap rs-pnl__gap--${gapTone}`}>
-          <span>
-            {gap < 0 ? '−' : '+'}
-            {formatSignedUsd(Math.abs(gap)).replace(/^[+−]/, '')} gap
-          </span>
-          <span className="rs-pnl__gap-bar" aria-hidden="true">
-            <span style={{ width: `${report.copyability.edgeRetained}%` }} />
-          </span>
-          <span>{report.copyability.edgeRetained}% kept</span>
-        </span>
+        <PnlBars
+          trader={trader}
+          follower={follower}
+          edgeRetained={report.copyability.edgeRetained}
+        />
       </div>
 
       {showActions && (

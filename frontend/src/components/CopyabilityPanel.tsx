@@ -1,8 +1,8 @@
 import type { Copyability } from '../types'
-import { formatPct, formatSignedUsd } from '../lib/format'
 import { followerPnlFrom } from '../lib/report'
 import { ArrowUpRightIcon } from './Icons'
 import { EquityCurve } from './EquityCurve'
+import { PnlBars } from './PnlBars'
 
 interface CopyabilityPanelProps {
   copyability: Copyability
@@ -29,7 +29,6 @@ export function CopyabilityPanel({
   } = copyability
 
   const follower = followerPnlFrom(pnl30d, rawRoi, copyRoi)
-  const gap = follower - pnl30d
 
   return (
     <section className="copy-panel" aria-labelledby={`${idPrefix}-copy-panel-title`}>
@@ -43,54 +42,10 @@ export function CopyabilityPanel({
       </div>
 
       <div className="copy-panel__pnl">
-        <div className="copy-panel__pnl-tile">
-          <span className="copy-panel__label">Trader PnL</span>
-          <span
-            className={`copy-panel__pnl-value ${pnl30d >= 0 ? 'is-positive' : 'is-negative'}`}
-          >
-            {formatSignedUsd(pnl30d)}
-          </span>
-          <span className="copy-panel__pnl-sub">{formatPct(rawRoi, true)} ROI</span>
-        </div>
-        <div className="copy-panel__pnl-tile">
-          <span className="copy-panel__label">Follower PnL</span>
-          <span
-            className={`copy-panel__pnl-value ${follower >= 0 ? 'is-positive' : 'is-negative'}`}
-          >
-            {formatSignedUsd(follower)}
-          </span>
-          <span className="copy-panel__pnl-sub">{formatPct(copyRoi, true)} after drag</span>
-        </div>
-        <div className="copy-panel__pnl-tile">
-          <span className="copy-panel__label">Copy gap</span>
-          <span
-            className={`copy-panel__pnl-value ${gap >= 0 ? 'is-positive' : 'is-negative'}`}
-          >
-            {gap < 0 ? '−' : '+'}
-            {formatSignedUsd(Math.abs(gap)).replace(/^[+−]/, '')}
-          </span>
-          <span className="copy-panel__pnl-sub">{edgeRetained}% edge kept</span>
-        </div>
+        <PnlBars trader={pnl30d} follower={follower} edgeRetained={edgeRetained} />
       </div>
 
       <EquityCurve traderCurve={traderCurve} followerCurve={followerCurve} />
-
-      <div className="copy-panel__retained">
-        <div className="copy-panel__retained-row">
-          <span>Edge retained</span>
-          <strong>{edgeRetained}%</strong>
-        </div>
-        <div
-          className="copy-panel__track"
-          role="img"
-          aria-label={`${edgeRetained} percent of the raw edge survives copy execution`}
-        >
-          <span
-            className="copy-panel__fill"
-            style={{ width: `${edgeRetained}%` }}
-          />
-        </div>
-      </div>
 
       <p className="copy-panel__note">{note}</p>
 
