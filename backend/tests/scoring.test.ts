@@ -226,4 +226,28 @@ describe('scoring scenarios', () => {
     expect(byScore.entries[0].rankPnl).toBe(2)
     expect(byPnl.entries[0].rankScore).toBe(2)
   })
+
+  it('keeps a snapshot row when a wallet fails to refresh', async () => {
+    const steady = scored(await reportFor('steady-wallet', steadyTrips()))
+    const lucky = scored(await reportFor('lucky-wallet', luckyTrips()))
+
+    const full = buildLeaderboard([steady, lucky])
+    const luckyEntry = full.find((entry) => entry.address === 'lucky-wallet')!
+    const steadyEntry = full.find((entry) => entry.address === 'steady-wallet')!
+
+    // Only the steady wallet refreshed; the lucky one falls back to its row.
+    const merged = buildLeaderboard([steady], {
+      fallbacks: [luckyEntry, steadyEntry],
+    })
+
+    // The fallback for a wallet that did refresh must not duplicate it.
+    expect(merged).toHaveLength(2)
+    const byPnl = sortLeaderboard(merged, 'pnl')
+    expect(byPnl.entries.map((entry) => entry.address)).toEqual([
+      'lucky-wallet',
+      'steady-wallet',
+    ])
+    expect(byPnl.entries[0].rankPnl).toBe(1)
+    expect(byPnl.entries[0].rankScore).toBe(2)
+  })
 })

@@ -147,7 +147,18 @@ export class ReportService {
       this.cache.getStale<LeaderboardEntry[]>(LEADERBOARD_KEY) ??
       loadLeaderboardSnapshot()
 
-    const entries = buildLeaderboard(reports, { previous, labels })
+    // A wallet that failed to load keeps its last known snapshot row instead of
+    // disappearing from the board. Live reports still win when they exist.
+    const liveAddresses = new Set(reports.map((report) => report.address))
+    const snapshotByAddress = new Map(
+      previous.map((entry) => [entry.address, entry]),
+    )
+    const fallbacks = seeds
+      .filter((seed) => !liveAddresses.has(seed.address))
+      .map((seed) => snapshotByAddress.get(seed.address))
+      .filter((entry): entry is LeaderboardEntry => entry !== undefined)
+
+    const entries = buildLeaderboard(reports, { previous, labels, fallbacks })
     this.cache.set(LEADERBOARD_KEY, entries, config.cache.leaderboardTtlMs)
     return sortLeaderboard(entries, sort)
   }

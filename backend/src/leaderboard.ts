@@ -126,13 +126,31 @@ function assignRanks(entries: LeaderboardEntry[]): void {
   })
 }
 
+export interface BuildLeaderboardOptions {
+  previous?: LeaderboardEntry[]
+  labels?: Map<string, string>
+  /**
+   * Snapshot rows to keep for wallets whose live fetch failed. Without this a
+   * single transient upstream error would quietly shrink the leaderboard.
+   */
+  fallbacks?: LeaderboardEntry[]
+}
+
 export function buildLeaderboard(
   reports: Report[],
-  options: { previous?: LeaderboardEntry[]; labels?: Map<string, string> } = {},
+  options: BuildLeaderboardOptions = {},
 ): LeaderboardEntry[] {
   const entries = reports.map((report) =>
     entryFor(report, options.labels?.get(report.address)),
   )
+
+  const present = new Set(entries.map((entry) => entry.address))
+  for (const fallback of options.fallbacks ?? []) {
+    if (present.has(fallback.address)) continue
+    entries.push({ ...fallback })
+    present.add(fallback.address)
+  }
+
   assignRanks(entries)
 
   const previous = new Map(
