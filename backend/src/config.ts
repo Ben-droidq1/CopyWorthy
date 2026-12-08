@@ -29,7 +29,10 @@ export const config = {
     port: Number(process.env.PORT ?? 8787),
     host: process.env.HOST ?? undefined,
     /** Frontend dev server. Add deployed origins through FRONTEND_ORIGINS. */
-    frontendOrigins: (process.env.FRONTEND_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173')
+    frontendOrigins: (
+      process.env.FRONTEND_ORIGINS ??
+      'http://localhost:5173,http://127.0.0.1:5173,https://copyworthy.vercel.app'
+    )
       .split(',')
       .map((origin) => origin.trim())
       .filter(Boolean),

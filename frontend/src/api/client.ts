@@ -4,9 +4,26 @@ import { isValidAddress, normalizeAddress } from '../lib/format'
 /**
  * API base. Empty by default so the app uses same-origin `/api` requests:
  * Vite proxies them in dev, and the backend serves the built app in prod.
- * Set VITE_API_BASE_URL when the API lives on a different origin.
+ * A separately hosted frontend (Vercel, Netlify, a custom domain) falls back
+ * to the public backend. Set VITE_API_BASE_URL to override either behaviour.
  */
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+const PRODUCTION_API = 'https://copyworthy.onrender.com'
+
+function defaultApiBase(): string {
+  if (typeof window === 'undefined') return ''
+  const { hostname } = window.location
+  const local =
+    hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1'
+  if (local) return ''
+  // The backend serves the app itself at this host, so stay same-origin.
+  if (hostname === 'copyworthy.onrender.com') return ''
+  return PRODUCTION_API
+}
+
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim()
+const API_BASE = (
+  configuredApiBase ? configuredApiBase : defaultApiBase()
+).replace(/\/+$/, '')
 
 export class WalletApiError extends Error {
   readonly code: string | null
