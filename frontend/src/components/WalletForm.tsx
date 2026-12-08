@@ -62,7 +62,7 @@ export function WalletForm({ variant = 'hero', onSubmitted }: WalletFormProps) {
               : 'Solana wallet address'}
         </label>
         {variant === 'hero' && (
-          <span className="wallet-search__hint">30-day lookback</span>
+          <span className="wallet-search__hint">full history</span>
         )}
       </div>
 

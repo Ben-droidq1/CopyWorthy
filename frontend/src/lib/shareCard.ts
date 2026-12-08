@@ -1,5 +1,5 @@
 import halftoneShare from '../assets/halftone-share.jpg'
-import type { ScoredReport } from '../types'
+import type { FlagSeverity, ScoredReport } from '../types'
 import { formatPct, formatSignedUsd } from './format'
 import { followerPnl, topFlags, verdictFor } from './report'
 
@@ -91,9 +91,9 @@ function drawWrappedText(
   }
 }
 
-function severityColor(severity: 'high' | 'medium' | 'low'): string {
-  if (severity === 'high') return RED
-  if (severity === 'medium') return AMBER
+function severityColor(severity: FlagSeverity): string {
+  if (severity === 'danger') return RED
+  if (severity === 'warning') return AMBER
   return MUTED_DOT
 }
 
@@ -174,7 +174,7 @@ export async function drawShareCard(
   context.textAlign = 'right'
   context.fillStyle = COBALT
   context.font = `600 11px ${MONO}`
-  context.fillText('SOLANA · 30-DAY REPORT', CONTENT_RIGHT, 83)
+  context.fillText('SOLANA PERPS · TRACKED REPORT', CONTENT_RIGHT, 83)
 
   context.strokeStyle = 'rgba(12, 42, 49, 0.2)'
   context.lineWidth = 1
@@ -239,9 +239,9 @@ export async function drawShareCard(
   context.fillStyle = MUTED
   context.font = `500 11px ${MONO}`
   context.textAlign = 'left'
-  context.fillText('COPY SIMULATION · 30 DAYS', CONTENT_X, 624)
+  context.fillText('COPY SIMULATION · FULL HISTORY', CONTENT_X, 624)
 
-  const trader = report.stats.pnl30d
+  const trader = report.stats.pnlUsd
   const follower = followerPnl(report)
   const gap = follower - trader
 
@@ -251,11 +251,11 @@ export async function drawShareCard(
     sub: string
     x: number
   }> = [
-    { label: 'TRADER', value: trader, sub: `${formatPct(report.stats.roi30d, true)} ROI`, x: CONTENT_X },
+    { label: 'TRADER', value: trader, sub: `${formatPct(report.stats.roi * 100, true)} ROI`, x: CONTENT_X },
     {
       label: 'FOLLOWER',
       value: follower,
-      sub: `${formatPct(report.copyability.copyRoi, true)} AFTER DRAG`,
+      sub: `${formatPct(report.copyability.copyRoi * 100, true)} AFTER DRAG`,
       x: 748,
     },
   ]
@@ -279,7 +279,7 @@ export async function drawShareCard(
   context.fillText('EDGE KEPT', CONTENT_RIGHT, 658)
   context.fillStyle = COBALT
   context.font = `600 25px ${SANS}`
-  context.fillText(`${report.copyability.edgeRetained}%`, CONTENT_RIGHT, 692)
+  context.fillText(`${Math.round(report.copyability.edgeRetained * 100)}%`, CONTENT_RIGHT, 692)
   context.fillStyle = gap >= 0 ? GREEN : RED
   context.font = `600 10px ${MONO}`
   context.fillText(
@@ -296,7 +296,7 @@ export async function drawShareCard(
   context.fillRect(
     CONTENT_X,
     barY,
-    ((CONTENT_RIGHT - CONTENT_X) * report.copyability.edgeRetained) / 100,
+    (CONTENT_RIGHT - CONTENT_X) * report.copyability.edgeRetained,
     5,
   )
 
@@ -327,7 +327,7 @@ export async function drawShareCard(
     context.textAlign = 'left'
     context.fillStyle = GREEN
     context.font = `500 16px ${SANS}`
-    context.fillText('No material red flags in the window.', CONTENT_X, 838)
+    context.fillText('No material red flags in the record.', CONTENT_X, 838)
   } else {
     flags.forEach((flag, index) => {
       const y = 836 + index * 34
@@ -360,7 +360,7 @@ export async function drawShareCard(
   context.textAlign = 'right'
   context.fillStyle = MUTED
   context.font = `400 10px ${MONO}`
-  context.fillText('30-day window · not financial advice', CONTENT_RIGHT, 994)
+  context.fillText('Tracked history · not financial advice', CONTENT_RIGHT, 994)
 
   // Hairline frame.
   context.strokeStyle = 'rgba(12, 42, 49, 0.22)'

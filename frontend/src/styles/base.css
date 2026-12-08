@@ -368,6 +368,13 @@ img {
   color: var(--red);
 }
 
+.grade-badge--empty {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--muted-2);
+  color: var(--muted-2);
+}
+
 .grade-badge--sm {
   min-width: 25px;
   height: 22px;

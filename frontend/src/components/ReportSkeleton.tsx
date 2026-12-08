@@ -17,7 +17,7 @@ export function ReportSkeleton({ address }: ReportSkeletonProps) {
             <p className="eyebrow">
               Wallet report
               <span className="eyebrow__sep" aria-hidden="true">/</span>
-              Reading 30 days
+              Reading the full history
             </p>
             <div className="skeleton skeleton--title" />
             <div className="skeleton skeleton--address" />

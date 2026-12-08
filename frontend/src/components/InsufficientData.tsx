@@ -29,7 +29,7 @@ export function InsufficientData({ report }: InsufficientDataProps) {
             <p className="rs-eyebrow">
               Wallet report
               <span className="eyebrow__sep" aria-hidden="true">/</span>
-              30-day window
+              Tracked history
             </p>
             <div className="rs-name-row">
               <h2 id="report-title" className="rs-name">
@@ -68,24 +68,27 @@ export function InsufficientData({ report }: InsufficientDataProps) {
 
         <dl className="rs-tiles">
           <div className="rs-tile">
-            <dt>Swaps · 30d</dt>
-            <dd className="rs-tile__value">{formatNumber(report.coverage.swaps)}</dd>
+            <dt>Closed trades</dt>
+            <dd className="rs-tile__value">{formatNumber(report.stats.trades)}</dd>
           </div>
           <div className="rs-tile">
-            <dt>Active days</dt>
-            <dd className="rs-tile__value">{formatNumber(report.coverage.days)}</dd>
+            <dt>Fills read</dt>
+            <dd className="rs-tile__value">{formatNumber(report.dataQuality.fills)}</dd>
           </div>
           <div className="rs-tile">
-            <dt>Tokens traded</dt>
-            <dd className="rs-tile__value">{formatNumber(report.coverage.tokens)}</dd>
+            <dt>Months scanned</dt>
+            <dd className="rs-tile__value">
+              {formatNumber(report.dataQuality.monthsScanned.length)}
+            </dd>
           </div>
         </dl>
 
         <div className="rs-empty">
           <p className="rs-empty__reason">{report.reason}</p>
           <p className="rs-empty__need">
-            Before scoring we need 10+ swaps across 7+ active days and at least
-            $1,000 in tracked volume.
+            Before scoring we need at least 20 closed trades reconstructed from
+            Velocity fills. The stats above are real — there just is not enough
+            of a record to grade.
           </p>
         </div>
 

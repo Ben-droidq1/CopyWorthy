@@ -29,7 +29,7 @@ export function RedFlags({ flags, idPrefix = 'report' }: RedFlagsProps) {
             <CheckIcon size={15} />
           </span>
           <p>
-            No material red flags in the last 30 days. That is rare — size
+            No material red flags in the tracked record. That is rare — size
             responsibly anyway.
           </p>
         </div>

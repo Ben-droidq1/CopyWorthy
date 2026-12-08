@@ -13,11 +13,11 @@ const RADIUS = 102
 const LABEL_RADIUS = 129
 
 const LABEL_OFFSETS: Record<string, { dx: number; dy: number }> = {
-  profitability: { dx: 0, dy: -7 },
+  drawdown: { dx: 0, dy: -7 },
   consistency: { dx: 6, dy: 2 },
-  risk: { dx: 6, dy: 8 },
-  activity: { dx: -6, dy: 8 },
-  copyability: { dx: -6, dy: 2 },
+  leverage: { dx: 6, dy: 8 },
+  payoff: { dx: -6, dy: 8 },
+  holding: { dx: -6, dy: 2 },
 }
 
 function angleFor(index: number): number {

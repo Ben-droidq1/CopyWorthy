@@ -49,9 +49,8 @@ export function Hero() {
               <span className="kicker__dot" aria-hidden="true" />
               On-chain wallet intelligence
               <span className="kicker__slash" aria-hidden="true">/</span>
-              30-day scorecards
+              full-history scorecards
             </p>
-
             <h1 id="hero-title" className="hero__title">
               <span>Copy the wallet.</span>
               <span>
@@ -60,9 +59,9 @@ export function Hero() {
             </h1>
 
             <p className="hero__lede">
-              Paste any Solana wallet. We grade 30 days of Solana swaps on
-              profitability, consistency, risk, activity, and whether the edge
-              actually survives being copied.
+              Paste any Solana wallet. We reconstruct its perps trades and grade
+              the full record on drawdown, consistency, leverage, payoff, and
+              holding — then ask whether the edge actually survives being copied.
             </p>
 
             <WalletForm variant="hero" />
@@ -111,7 +110,7 @@ export function Hero() {
             </div>
 
             <p className="hero__micro">
-              No login <span aria-hidden="true">·</span> 30-day window{' '}
+              No login <span aria-hidden="true">·</span> full tracked history{' '}
               <span aria-hidden="true">·</span> 5 weighted signals{' '}
               <span aria-hidden="true">·</span> copy-adjusted return
             </p>

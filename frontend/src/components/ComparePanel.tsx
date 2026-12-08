@@ -27,11 +27,11 @@ function winnerFor(a: number, b: number, higherIsBetter = true): 0 | 1 | null {
 function buildRows(a: ScoredReport, b: ScoredReport): MetricRow[] {
   const subScoreRows: MetricRow[] = (
     [
-      ['profitability', 'Profitability'],
+      ['drawdown', 'Drawdown'],
       ['consistency', 'Consistency'],
-      ['risk', 'Risk control'],
-      ['activity', 'Activity'],
-      ['copyability', 'Copyability'],
+      ['leverage', 'Leverage'],
+      ['payoff', 'Payoff'],
+      ['holding', 'Holding'],
     ] as const
   ).map(([key, label]) => ({
     key,
@@ -53,39 +53,48 @@ function buildRows(a: ScoredReport, b: ScoredReport): MetricRow[] {
     ...subScoreRows,
     {
       key: 'pnl',
-      label: '30d net PnL',
+      label: 'Net PnL',
       group: 'Performance',
-      values: [formatSignedUsd(a.stats.pnl30d), formatSignedUsd(b.stats.pnl30d)],
-      winner: winnerFor(a.stats.pnl30d, b.stats.pnl30d),
+      values: [formatSignedUsd(a.stats.pnlUsd), formatSignedUsd(b.stats.pnlUsd)],
+      winner: winnerFor(a.stats.pnlUsd, b.stats.pnlUsd),
     },
     {
       key: 'roi',
-      label: '30d ROI',
+      label: 'ROI',
       group: 'Performance',
-      values: [formatPct(a.stats.roi30d, true), formatPct(b.stats.roi30d, true)],
-      winner: winnerFor(a.stats.roi30d, b.stats.roi30d),
+      values: [formatPct(a.stats.roi * 100, true), formatPct(b.stats.roi * 100, true)],
+      winner: winnerFor(a.stats.roi, b.stats.roi),
     },
     {
       key: 'win',
       label: 'Win rate',
       group: 'Performance',
-      values: [`${a.stats.winRate}%`, `${b.stats.winRate}%`],
+      values: [
+        formatPct(a.stats.winRate * 100),
+        formatPct(b.stats.winRate * 100),
+      ],
       winner: winnerFor(a.stats.winRate, b.stats.winRate),
     },
     {
-      key: 'sharpe',
-      label: 'Sharpe · 30d',
+      key: 'profit-factor',
+      label: 'Profit factor',
       group: 'Performance',
-      values: [a.stats.sharpe30d.toFixed(1), b.stats.sharpe30d.toFixed(1)],
-      winner: winnerFor(a.stats.sharpe30d, b.stats.sharpe30d),
+      values: [
+        a.stats.profitFactor === null ? '—' : a.stats.profitFactor.toFixed(2),
+        b.stats.profitFactor === null ? '—' : b.stats.profitFactor.toFixed(2),
+      ],
+      winner:
+        a.stats.profitFactor === null || b.stats.profitFactor === null
+          ? null
+          : winnerFor(a.stats.profitFactor, b.stats.profitFactor),
     },
     {
       key: 'drawdown',
       label: 'Max drawdown',
       group: 'Risk',
       values: [
-        formatPct(a.stats.maxDrawdown),
-        formatPct(b.stats.maxDrawdown),
+        formatPct(a.stats.maxDrawdown * 100),
+        formatPct(b.stats.maxDrawdown * 100),
       ],
       winner: winnerFor(a.stats.maxDrawdown, b.stats.maxDrawdown, false),
     },
@@ -111,8 +120,8 @@ function buildRows(a: ScoredReport, b: ScoredReport): MetricRow[] {
       label: 'Edge retained',
       group: 'Risk',
       values: [
-        `${a.copyability.edgeRetained}%`,
-        `${b.copyability.edgeRetained}%`,
+        formatPct(a.copyability.edgeRetained * 100),
+        formatPct(b.copyability.edgeRetained * 100),
       ],
       winner: winnerFor(
         a.copyability.edgeRetained,
@@ -126,7 +135,7 @@ function CompareLoading() {
   return (
     <div className="compare-loading" role="status" aria-live="polite">
       <span className="spinner" aria-hidden="true" />
-      Loading both 30-day reports…
+      Loading both reports…
       <div className="compare-loading__cards">
         <div className="skeleton skeleton--compare-card" />
         <div className="skeleton skeleton--compare-card" />
@@ -218,14 +227,14 @@ export function ComparePanel() {
         <header className="compare-panel__head">
           <p className="eyebrow">
             Head to head <span className="eyebrow__sep" aria-hidden="true">/</span>{' '}
-            30-day window
+            Tracked history
           </p>
           <h2 id="compare-title" className="compare-title">
             Compare wallets
           </h2>
           <p className="compare-panel__lede">
-            Same window, same copy assumptions. The higher value wins each row
-            — except drawdown and red flags, where lower is better.
+            Same copy assumptions for both wallets. The higher value wins each
+            row — except drawdown and red flags, where lower is better.
           </p>
         </header>
 
@@ -359,9 +368,9 @@ export function ComparePanel() {
 
             <div className="compare-panel__foot">
               <p>
-                Copy model: 30-second delay, 0.50% slippage, no leverage, 5%
-                maximum position. Winner is computed on raw metric values, not
-                rounded labels.
+                Copy model: 30-second delay on both sides, 0.10% slippage per
+                side, the trader&rsquo;s leverage, and a $10,000 follower stake.
+                Winners are computed on raw metric values, not rounded labels.
               </p>
               <p className="compare-panel__disclaimer">
                 Not financial advice. Past performance does not guarantee future

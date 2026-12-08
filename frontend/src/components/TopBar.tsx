@@ -56,7 +56,7 @@ export function TopBar() {
           ) : (
             <span className="topbar__status">
               <span className="topbar__status-dot" aria-hidden="true" />
-              Solana · 30d
+              Solana · perps
             </span>
           )}
         </div>

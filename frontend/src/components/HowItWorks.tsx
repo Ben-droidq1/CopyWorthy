@@ -19,9 +19,9 @@ export function HowItWorks() {
             </h2>
           </div>
           <p className="how__intro">
-            Five signals, one weighted average, and a copy simulation over 30
-            days of Solana swaps that asks the only question that matters: would
-            a normal person have made the same money?
+            Five signals, one weighted average, and a copy simulation over the
+            wallet&rsquo;s tracked Solana perps history that asks the only question
+            that matters: would a normal person have made the same money?
           </p>
         </div>
 
@@ -57,9 +57,7 @@ export function HowItWorks() {
                 >
                   <span className="grade-band__letter">{band.grade}</span>
                   <span className="grade-band__range">
-                    {band.grade === 'A+'
-                      ? `${band.min}+`
-                      : `${band.min}–${band.max}`}
+                    {`${band.min}–${band.max}`}
                   </span>
                 </div>
               ))}
@@ -89,8 +87,8 @@ export function HowItWorks() {
               ))}
             </ul>
             <p className="how__copy">
-              We re-run the wallet&rsquo;s last 30 days of Solana swaps under
-              those frictions. If the edge disappears, the score says so.
+              We re-run every reconstructed perps trade under those frictions. If
+              the edge disappears, the score says so.
             </p>
             <div className="how__formula" aria-label="Scoring formula">
               <span>score</span>
@@ -104,10 +102,10 @@ export function HowItWorks() {
           <span className="how__disclaimer-mark" aria-hidden="true">*</span>
           <p>
             <strong>Not financial advice. Data may be incomplete.</strong> Scores
-            are 30-day snapshots, not predictions. Wallet labels, returns, and
-            trades in this demo are illustrative. Past performance does not
-            guarantee future results. Copy trading carries risk, including the
-            risk of losing more than you expect.
+            cover the full tracked history, not predictions. Wallet labels, returns,
+            and trades are read from Velocity&rsquo;s public data. Past performance
+            does not guarantee future results. Copy trading carries risk, including
+            the risk of losing more than you expect.
           </p>
         </div>
       </div>

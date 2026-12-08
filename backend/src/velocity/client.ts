@@ -26,14 +26,16 @@ import type {
 } from './types.ts'
 
 export class VelocityError extends Error {
-  constructor(
-    message: string,
-    readonly status: number | null,
-    readonly path: string,
-    readonly transient: boolean,
-  ) {
+  readonly status: number | null
+  readonly path: string
+  readonly transient: boolean
+
+  constructor(message: string, status: number | null, path: string, transient: boolean) {
     super(message)
     this.name = 'VelocityError'
+    this.status = status
+    this.path = path
+    this.transient = transient
   }
 }
 
@@ -101,8 +103,11 @@ const candlesSchema = z
 class Limiter {
   private active = 0
   private readonly queue: Array<() => void> = []
+  private readonly max: number
 
-  constructor(private readonly max: number) {}
+  constructor(max: number) {
+    this.max = max
+  }
 
   async run<T>(task: () => Promise<T>): Promise<T> {
     await new Promise<void>((resolve) => {

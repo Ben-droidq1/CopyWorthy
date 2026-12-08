@@ -51,6 +51,7 @@ interface TradeDraft {
   grossPnlUsd: number
   feesUsd: number
   leverage: number
+  equityAtOpen: number
   leverageEstimated: boolean
   chunks: Chunk[]
 }
@@ -68,6 +69,7 @@ interface Position {
   /** Unamortised opening fees for the currently open quantity. */
   openFees: number
   leverage: number
+  equityAtOpen: number
   leverageEstimated: boolean
   /** Open chunks, FIFO. Closed chunks are removed. */
   chunks: Chunk[]
@@ -169,6 +171,7 @@ function applyLeverage(
   const raw = equity.value > 0 ? position.entryNotional / equity.value : 0
   const capped = raw > maxLeverage
   position.leverage = capped ? maxLeverage : raw
+  position.equityAtOpen = equity.value
   position.leverageEstimated =
     position.leverageEstimated || equity.estimated || equity.value <= 0 || capped
   return capped
@@ -284,6 +287,7 @@ export function buildTrades(
             openKey: key,
             openFees: 0,
             leverage: 0,
+            equityAtOpen: 0,
             leverageEstimated: false,
             chunks: [],
           }
@@ -327,6 +331,7 @@ export function buildTrades(
           grossPnlUsd: gross,
           feesUsd: fees,
           leverage: position.leverage,
+          equityAtOpen: position.equityAtOpen,
           leverageEstimated: position.leverageEstimated,
           chunks: consumed,
         }
@@ -360,6 +365,7 @@ export function buildTrades(
           openKey: key,
           openFees: openFee,
           leverage: 0,
+          equityAtOpen: 0,
           leverageEstimated: false,
           chunks: [],
         }
@@ -430,6 +436,7 @@ export function buildTrades(
       closeTime: toIso(draft.closeTs),
       heldHours: round((draft.closeTs - draft.openTs) / 3_600, 6),
       leverage: round(draft.leverage, 6),
+      equityAtOpen: round(draft.equityAtOpen, 8),
       leverageEstimated: draft.leverageEstimated,
     })
   }

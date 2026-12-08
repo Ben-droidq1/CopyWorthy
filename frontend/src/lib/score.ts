@@ -7,67 +7,64 @@ import type {
 
 export const SUB_SCORES: readonly SubScoreDefinition[] = [
   {
-    key: 'profitability',
-    label: 'Profitability',
-    shortLabel: 'Profit',
-    weight: 30,
-    description: 'Net 30-day return, adjusted for position size and risk taken.',
+    key: 'drawdown',
+    label: 'Drawdown',
+    shortLabel: 'Drawdown',
+    weight: 25,
+    description: 'The worst peak-to-trough drop. Shallow beats deep every time.',
   },
   {
     key: 'consistency',
     label: 'Consistency',
     shortLabel: 'Consistency',
     weight: 25,
-    description: 'How evenly returns are earned. One lucky trade cannot carry the month.',
+    description: 'How evenly profit is earned. One trade should not carry the record.',
   },
   {
-    key: 'risk',
-    label: 'Risk control',
-    shortLabel: 'Risk',
+    key: 'leverage',
+    label: 'Leverage',
+    shortLabel: 'Leverage',
     weight: 20,
-    description: 'Drawdown, leverage, concentration, and how the wallet sizes positions.',
+    description: 'Average and peak leverage, with a penalty for revenge sizing.',
   },
   {
-    key: 'copyability',
-    label: 'Copyability',
-    shortLabel: 'Copyability',
+    key: 'payoff',
+    label: 'Payoff',
+    shortLabel: 'Payoff',
     weight: 15,
-    description: 'Whether the edge survives a 30-second delay and 50 bps of slippage.',
+    description: 'Profit factor: gross wins divided by gross losses.',
   },
   {
-    key: 'activity',
-    label: 'Activity',
-    shortLabel: 'Activity',
-    weight: 10,
-    description: 'Trade frequency and recency. Too quiet is hard to follow; too busy is costly.',
+    key: 'holding',
+    label: 'Holding',
+    shortLabel: 'Holding',
+    weight: 15,
+    description: 'Whether losses are cut faster than winners are held.',
   },
 ] as const
 
 export const GRADE_BANDS: readonly GradeBand[] = [
-  { grade: 'A+', min: 90, max: 100 },
-  { grade: 'A', min: 82, max: 89 },
-  { grade: 'B+', min: 74, max: 81 },
-  { grade: 'B', min: 65, max: 73 },
-  { grade: 'C+', min: 55, max: 64 },
-  { grade: 'C', min: 45, max: 54 },
-  { grade: 'D', min: 30, max: 44 },
-  { grade: 'F', min: 0, max: 29 },
+  { grade: 'A', min: 80, max: 100 },
+  { grade: 'B', min: 65, max: 79 },
+  { grade: 'C', min: 50, max: 64 },
+  { grade: 'D', min: 35, max: 49 },
+  { grade: 'F', min: 0, max: 34 },
 ]
 
 export const COPY_ASSUMPTIONS = [
-  'Trades execute 30 seconds after the source wallet.',
-  'Every fill pays 0.50% slippage, both in and out.',
-  'No leverage; maximum 5% of the portfolio in any one position.',
-  'Solana network and priority fees are excluded from both returns.',
+  'Trades execute 30 seconds after the source wallet, on both entry and exit.',
+  'Every fill pays 10 bps of slippage, both in and out.',
+  'The follower uses the same leverage as the trader, starting from $10,000.',
+  'The trader’s own fees and funding are scaled to the follower’s position size.',
 ] as const
 
 export function gradeTone(grade: Grade): 'good' | 'mid' | 'warn' | 'bad' {
-  if (grade === 'A+' || grade === 'A') return 'good'
-  if (grade === 'B+' || grade === 'B') return 'mid'
-  if (grade === 'C+' || grade === 'C') return 'warn'
+  if (grade === 'A') return 'good'
+  if (grade === 'B') return 'mid'
+  if (grade === 'C') return 'warn'
   return 'bad'
 }
 
 export function flagSeverityRank(severity: FlagSeverity): number {
-  return severity === 'high' ? 0 : severity === 'medium' ? 1 : 2
+  return severity === 'danger' ? 0 : severity === 'warning' ? 1 : 2
 }

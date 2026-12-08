@@ -6,6 +6,7 @@ import {
   formatPct,
   formatPrice,
   formatSignedUsd,
+  formatUsd,
   timeAgo,
 } from '../lib/format'
 import { formatLeverage } from '../lib/report'
@@ -24,13 +25,16 @@ export function TradeList({
   totalTrades,
   idPrefix = 'report',
 }: TradeListProps) {
+  const ordered = [...trades].sort(
+    (a, b) => Date.parse(b.closeTime) - Date.parse(a.closeTime) || a.id.localeCompare(b.id),
+  )
   const [page, setPage] = useState(0)
-  const pageCount = Math.max(1, Math.ceil(trades.length / PAGE_SIZE))
+  const pageCount = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE))
   const current = Math.min(page, pageCount - 1)
   const start = current * PAGE_SIZE
-  const visible = trades.slice(start, start + PAGE_SIZE)
-  const first = trades.length === 0 ? 0 : start + 1
-  const last = Math.min(start + PAGE_SIZE, trades.length)
+  const visible = ordered.slice(start, start + PAGE_SIZE)
+  const first = ordered.length === 0 ? 0 : start + 1
+  const last = Math.min(start + PAGE_SIZE, ordered.length)
 
   useEffect(() => {
     setPage(0)
@@ -41,33 +45,33 @@ export function TradeList({
       <div className="trades__head">
         <div>
           <h3 id={`${idPrefix}-trades-title`} className="trades__title">
-            Recent trades
+            Reconstructed trades
           </h3>
           <p className="trades__sub">
-            Showing {first}–{last} of {trades.length} recent fills ·{' '}
-            {formatNumber(totalTrades)} tracked swaps
+            Showing {first}–{last} of {ordered.length} closes ·{' '}
+            {formatNumber(totalTrades)} closed trades in the record
           </p>
         </div>
-        <span className="trades__meta">Unadjusted · raw fills · high-leverage marked</span>
+        <span className="trades__meta">Average-cost accounting · ~ marks estimated leverage</span>
       </div>
 
       <div className="trades__scroll">
         <table className="trades__table">
           <caption className="sr-only">
-            Recent trades for this wallet, including size, entry and exit price,
-            leverage, profit and loss, and holding time. Trades at 3x leverage or
-            higher are marked as high leverage.
+            Reconstructed trades for this wallet, including size, entry and exit
+            price, leverage, profit and loss, and holding time. Trades at 3x
+            leverage or higher are marked as high leverage.
           </caption>
           <thead>
             <tr>
-              <th scope="col">Asset</th>
+              <th scope="col">Market</th>
               <th scope="col">Side</th>
               <th scope="col">Size</th>
               <th scope="col">Entry → Exit</th>
               <th scope="col">Leverage</th>
               <th scope="col">PnL</th>
               <th scope="col">Held</th>
-              <th scope="col">When</th>
+              <th scope="col">Closed</th>
             </tr>
           </thead>
           <tbody>
@@ -76,26 +80,30 @@ export function TradeList({
               const highLeverage = trade.leverage >= 3
               return (
                 <tr key={trade.id}>
-                  <td data-label="Asset">
+                  <td data-label="Market">
                     <span className="trade-token">
                       <span className="trade-token__mark" aria-hidden="true">
-                        {trade.token.slice(0, 2)}
+                        {trade.symbol.slice(0, 2)}
                       </span>
                       <span className="trade-token__copy">
-                        <span className="trade-token__symbol">{trade.token}</span>
-                        <span className="trade-token__name">{trade.tokenName}</span>
+                        <span className="trade-token__symbol">{trade.symbol}</span>
+                        <span className="trade-token__name">
+                          Perp · market {trade.marketIndex}
+                        </span>
                       </span>
                     </span>
                   </td>
                   <td data-label="Side">
                     <span
-                      className={`trade-side trade-side--${trade.side.toLowerCase()}`}
+                      className={`trade-side trade-side--${
+                        trade.side === 'long' ? 'buy' : 'sell'
+                      }`}
                     >
-                      {trade.side}
+                      {trade.side.toUpperCase()}
                     </span>
                   </td>
                   <td data-label="Size" className="num">
-                    ${formatNumber(trade.sizeUsd)}
+                    {formatUsd(trade.notionalUsd)}
                   </td>
                   <td data-label="Entry → Exit" className="num trade-prices">
                     <span>${formatPrice(trade.entryPrice)}</span>
@@ -107,7 +115,9 @@ export function TradeList({
                   <td data-label="Leverage" className="num">
                     <span
                       className={`trade-lev ${highLeverage ? 'trade-lev--high' : ''}`}
+                      title={trade.leverageEstimated ? 'Estimated from account state' : undefined}
                     >
+                      {trade.leverageEstimated ? '~' : ''}
                       {formatLeverage(trade.leverage)}
                       {highLeverage && (
                         <span className="trade-lev__flag">High</span>
@@ -120,14 +130,14 @@ export function TradeList({
                   >
                     <span className="trade-pnl">
                       <strong>{formatSignedUsd(trade.pnlUsd)}</strong>
-                      <span>{formatPct(trade.pnlPct, true)}</span>
+                      <span>{formatPct(trade.pnlPct * 100, true)}</span>
                     </span>
                   </td>
                   <td data-label="Held" className="num">
                     {formatHold(trade.heldHours)}
                   </td>
-                  <td data-label="When" className="trade-when">
-                    {timeAgo(trade.executedAt)}
+                  <td data-label="Closed" className="trade-when">
+                    {timeAgo(trade.closeTime)}
                   </td>
                 </tr>
               )

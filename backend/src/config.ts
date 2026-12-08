@@ -3,7 +3,26 @@
  * history limits, copy assumptions and flag cut-offs are all in this file.
  */
 
+import { fileURLToPath } from 'node:url'
+
 const MINUTE = 60_000
+
+function envPath(value: string | undefined, fallback: string): string {
+  return value && value.trim() ? value : fallback
+}
+
+const CACHE_DB = envPath(
+  process.env.CACHE_DB,
+  fileURLToPath(new URL('../data/cache.db', import.meta.url)),
+)
+const SEED_WALLETS = envPath(
+  process.env.SEED_WALLETS,
+  fileURLToPath(new URL('../../data/seed-wallets.json', import.meta.url)),
+)
+const LEADERBOARD_SNAPSHOT = envPath(
+  process.env.LEADERBOARD_SNAPSHOT,
+  fileURLToPath(new URL('../../data/leaderboard.json', import.meta.url)),
+)
 
 export const config = {
   server: {
@@ -30,9 +49,12 @@ export const config = {
   },
 
   cache: {
+    /** SQLite file. Set CACHE_DB=:memory: for an ephemeral cache. */
+    dbPath: CACHE_DB,
     closedMonthTtlMs: Number.POSITIVE_INFINITY,
     currentMonthTtlMs: 5 * MINUTE,
     reportTtlMs: 15 * MINUTE,
+    leaderboardTtlMs: 5 * MINUTE,
     accountsTtlMs: 5 * MINUTE,
     snapshotsTtlMs: 5 * MINUTE,
     positionsTtlMs: 5 * MINUTE,
@@ -84,8 +106,12 @@ export const config = {
       bestShare: 0.2,
       /** Best trade this share of profit scores 0. */
       worstShare: 0.7,
-      /** How much of the consistency score comes from profitable months. */
-      monthlyWeight: 0.5,
+      /**
+       * How much of the consistency score comes from profitable months. The
+       * rest comes from trade concentration, so one lucky trade can drag the
+       * score down even when the months themselves look even.
+       */
+      monthlyWeight: 0.25,
     },
     leverage: {
       /** Average leverage at or below this scores 100. */
@@ -134,6 +160,21 @@ export const config = {
     fundingShareOfProfit: 0.1,
     /** Leverage must rise by at least this factor after losses to count as revenge. */
     revengeLeverageJump: 1.5,
+    /** Consecutive after-loss jumps needed before revenge trading is flagged. */
+    revengeMinJumps: 2,
+    /** Losers held this many times longer than winners get a holding flag. */
+    loserHoldRatio: 2,
+  },
+
+  leaderboard: {
+    /** Wallet addresses to scan for the leaderboard. */
+    seedPath: SEED_WALLETS,
+    /** Pre-computed snapshot written by `npm run seed`, used as a fallback. */
+    snapshotPath: LEADERBOARD_SNAPSHOT,
+    /** Daily cumulative PnL points shown on each row. */
+    sparklineDays: 14,
+    /** Maximum seed wallets scanned per request when the snapshot is cold. */
+    maxEntries: 25,
   },
 
   copy: {
@@ -142,6 +183,18 @@ export const config = {
     /** Slippage per side, in basis points. */
     slippageBps: 10,
     startEquityUsd: 10_000,
+    /**
+     * Estimated leverage comes from a stale or near-zero equity snapshot. It is
+     * not trustworthy enough to compound at face value, so the follower replay
+     * caps it here. Trusted leverage is still copied one-for-one.
+     */
+    maxEstimatedLeverage: 5,
+    /**
+     * A candle price this far from the trade's own fill price is treated as
+     * unusable (wrong scale, empty bucket, or a stale market). Without this
+     * guard a single bad candle can turn the follower curve into a rocket.
+     */
+    maxPriceDeviation: 0.25,
     /** Candle resolution per holding length, longest first. */
     candleResolutions: [
       { maxHoldSeconds: 3_600, resolution: '1' },

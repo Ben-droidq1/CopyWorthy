@@ -20,8 +20,11 @@ export interface CacheStore {
 
 export class MemoryCache implements CacheStore {
   private readonly entries = new Map<string, Entry>()
+  private readonly now: () => number
 
-  constructor(private readonly now: () => number = Date.now) {}
+  constructor(now: () => number = Date.now) {
+    this.now = now
+  }
 
   get<T>(key: string): T | undefined {
     const entry = this.entries.get(key)

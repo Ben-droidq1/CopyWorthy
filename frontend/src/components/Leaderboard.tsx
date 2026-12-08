@@ -31,10 +31,13 @@ function LeaderboardRow({
   onToggleCompare: () => void
 }) {
   const delta = sort === 'score' ? entry.rankDeltaScore : entry.rankDeltaPnl
+  const scored = entry.status === 'scored' && entry.score !== null
 
   return (
     <tr
-      className={`leaderboard-row ${active ? 'is-active' : ''} ${selected ? 'is-selected' : ''}`}
+      className={`leaderboard-row ${active ? 'is-active' : ''} ${selected ? 'is-selected' : ''} ${
+        scored ? '' : 'is-unscored'
+      }`}
       onClick={onLoad}
     >
       <td className="leaderboard__rank" data-label="Rank">
@@ -85,28 +88,30 @@ function LeaderboardRow({
         <GradeBadge grade={entry.grade} size="sm" />
       </td>
       <td className="leaderboard__score" data-label="Score">
-        <span>{entry.score}</span>
-        <span className="leaderboard__score-denom">/100</span>
+        <span>{entry.score ?? '—'}</span>
+        <span className="leaderboard__score-denom">
+          {entry.score === null ? '' : '/100'}
+        </span>
       </td>
       <td
-        className={`leaderboard__pnl ${entry.pnl30d >= 0 ? 'is-positive' : 'is-negative'}`}
-        data-label="30d PnL"
+        className={`leaderboard__pnl ${entry.pnlUsd >= 0 ? 'is-positive' : 'is-negative'}`}
+        data-label="Net PnL"
       >
-        <span>{formatSignedUsd(entry.pnl30d)}</span>
-        <span className="leaderboard__pnl-sub">{formatPct(entry.roi30d, true)} ROI</span>
+        <span>{formatSignedUsd(entry.pnlUsd)}</span>
+        <span className="leaderboard__pnl-sub">{formatPct(entry.roi * 100, true)} ROI</span>
       </td>
       <td className="leaderboard__win" data-label="Win rate" data-col="win">
-        {entry.winRate}%
+        {formatPct(entry.winRate * 100)}
       </td>
       <td className="leaderboard__flags" data-label="Flags" data-col="flags">
         <span className={`flag-count ${entry.flagCount > 0 ? 'has-flags' : ''}`}>
           {entry.flagCount}
         </span>
       </td>
-      <td className="leaderboard__trend" data-label="30d trend" data-col="trend">
+      <td className="leaderboard__trend" data-label="Trend" data-col="trend">
         <Sparkline
           values={entry.sparkline}
-          label={`${entry.label} 30-day PnL trend`}
+          label={`${entry.label} cumulative PnL trend`}
         />
       </td>
     </tr>
@@ -129,9 +134,14 @@ export function LeaderboardSection() {
   const sorted = useMemo(() => {
     return [...leaderboard].sort((a, b) => {
       if (sort === 'score') {
-        return b.score - a.score || b.pnl30d - a.pnl30d
+        return (
+          (a.rankScore ?? Number.MAX_SAFE_INTEGER) -
+            (b.rankScore ?? Number.MAX_SAFE_INTEGER) ||
+          a.rankPnl - b.rankPnl ||
+          a.address.localeCompare(b.address)
+        )
       }
-      return b.pnl30d - a.pnl30d || b.score - a.score
+      return a.rankPnl - b.rankPnl || a.address.localeCompare(b.address)
     })
   }, [leaderboard, sort])
 
@@ -164,8 +174,8 @@ export function LeaderboardSection() {
               The leaderboard<span className="section-title__dot">.</span>
             </h2>
             <p className="section-lede">
-              The last 30 days, ranked by repeatable edge — or by raw PnL if
-              you want to see who got lucky. Click any wallet to load its report.
+              Ranked by repeatable edge — or by raw PnL if you want to see who got
+              lucky. Click any wallet to load its full report.
             </p>
           </div>
 
@@ -202,7 +212,7 @@ export function LeaderboardSection() {
           {leaderboardStatus === 'loading' && (
             <div className="leaderboard-loading" role="status" aria-live="polite">
               <span className="spinner" aria-hidden="true" />
-              Loading the last 30 days…
+              Loading the leaderboard…
             </div>
           )}
 
@@ -215,7 +225,15 @@ export function LeaderboardSection() {
             </div>
           )}
 
-          {leaderboardStatus === 'ready' && (
+          {leaderboardStatus === 'ready' && leaderboard.length === 0 && (
+            <div className="leaderboard-error" role="status">
+              <p>
+                The leaderboard is empty. Seed it with <code>npm run seed</code>.
+              </p>
+            </div>
+          )}
+
+          {leaderboardStatus === 'ready' && leaderboard.length > 0 && (
             <div
               className="leaderboard__scroll"
               role="region"
@@ -224,7 +242,7 @@ export function LeaderboardSection() {
             >
               <table className="leaderboard-table">
                 <caption className="sr-only">
-                  Wallets ranked by {sort === 'score' ? 'Copyworthy score' : '30-day raw PnL'}.
+                  Wallets ranked by {sort === 'score' ? 'Copyworthy score' : 'net PnL'}.
                   Use the checkbox in each row to select wallets for comparison.
                 </caption>
                 <thead>
@@ -236,10 +254,10 @@ export function LeaderboardSection() {
                     <th scope="col">Wallet</th>
                     <th scope="col">Grade</th>
                     <th scope="col">Score</th>
-                    <th scope="col">30d PnL</th>
+                    <th scope="col">Net PnL</th>
                     <th scope="col" data-col="win">Win rate</th>
                     <th scope="col" data-col="flags">Flags</th>
-                    <th scope="col" data-col="trend">30d trend</th>
+                    <th scope="col" data-col="trend">Trend</th>
                   </tr>
                 </thead>
                 <tbody key={sort}>

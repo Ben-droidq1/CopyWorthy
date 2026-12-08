@@ -50,7 +50,6 @@ export function ReportDetails({
         <div className="report-details__side">
           <CopyabilityPanel
             copyability={report.copyability}
-            pnl30d={report.stats.pnl30d}
             idPrefix={idPrefix}
           />
           <RedFlags flags={report.flags} idPrefix={idPrefix} />
@@ -60,7 +59,7 @@ export function ReportDetails({
       <StatsGrid stats={report.stats} idPrefix={idPrefix} />
       <TradeList
         trades={report.trades}
-        totalTrades={report.stats.trades30d}
+        totalTrades={report.stats.trades}
         idPrefix={idPrefix}
       />
 

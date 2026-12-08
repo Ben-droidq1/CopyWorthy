@@ -1,0 +1,42 @@
+[
+  {
+    "address": "D339PUapa7kxBLArE1YNsJ3APKt3HGANXpbZBTvJ5jHL",
+    "name": "Meridian",
+    "role": "Leaderboard #1 · top PnL"
+  },
+  {
+    "address": "Esgp66PYC5aYJvsWkpZHzP46GPBA68Hh452G9UGZGfW4",
+    "name": "Kestrel",
+    "role": "Leaderboard #2 by PnL"
+  },
+  {
+    "address": "4pS6NfEG3R6m3RWFHHNpVWrKxjXCJ7BNmWBsFgzAe9ds",
+    "name": "Northwind",
+    "role": "High-volume swing desk"
+  },
+  {
+    "address": "H6vnSMKRdy3rzE4ogpCnyd685ovxXUNfdRyxG93gJA4Z",
+    "name": "Halcyon",
+    "role": "Active perps trader"
+  },
+  {
+    "address": "DcEJnuSH4DDYTAX8XkAHGfwhRU72X2KVUEX7z4zAQK3J",
+    "name": "Lattice",
+    "role": "Frequent round trips"
+  },
+  {
+    "address": "D7VkUd3RJ7FhXkpbLzVfZb6tjHw847AzoKWFJS45KR6z",
+    "name": "Quarry",
+    "role": "Small-book scalper"
+  },
+  {
+    "address": "FLPrxJoDj4oogrUrQpF95axWW39sGBSvyF4xAUEdse7C",
+    "name": "Tidewater",
+    "role": "Active taker"
+  },
+  {
+    "address": "DSy9HciexPeNLtWEBGSm4pmocpbC6cGeqA5rff7Hf6E3",
+    "name": "Cinder",
+    "role": "Multi-account trader"
+  }
+]

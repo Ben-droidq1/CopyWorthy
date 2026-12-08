@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Runtime cache (rebuilt by `npm run seed`)
+backend/data/cache.db
+backend/data/cache.db-*

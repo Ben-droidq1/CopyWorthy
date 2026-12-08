@@ -42,7 +42,7 @@ export function EquityCurve({ traderCurve, followerCurve }: EquityCurveProps) {
       <div className="equity__head">
         <div>
           <span className="equity__eyebrow">Equity curve</span>
-          <span className="equity__title">Cumulative PnL · 30 days</span>
+          <span className="equity__title">Cumulative PnL · tracked history</span>
         </div>
         <div className="equity__legend">
           <span className="equity__key equity__key--trader">Trader</span>
@@ -54,7 +54,7 @@ export function EquityCurve({ traderCurve, followerCurve }: EquityCurveProps) {
         className="equity__chart"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={`Cumulative profit and loss over 30 days. Trader finishes at ${formatCompactUsd(
+        aria-label={`Cumulative profit and loss over the tracked history. Trader finishes at ${formatCompactUsd(
           traderEnd,
         )}; follower finishes at ${formatCompactUsd(followerEnd)} after execution drag.`}
       >
@@ -80,7 +80,7 @@ export function EquityCurve({ traderCurve, followerCurve }: EquityCurveProps) {
       </svg>
 
       <div className="equity__axis" aria-hidden="true">
-        <span>30d ago</span>
+        <span>Start</span>
         <span>Today</span>
       </div>
     </div>

@@ -190,6 +190,15 @@
   background: #F7DFA0;
 }
 
+.leaderboard-row.is-unscored {
+  background: rgba(93, 110, 111, 0.04);
+}
+
+.leaderboard-row.is-unscored .leaderboard-wallet__name,
+.leaderboard-row.is-unscored .leaderboard__score {
+  color: var(--muted);
+}
+
 .leaderboard-table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);

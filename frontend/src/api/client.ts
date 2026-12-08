@@ -1,4 +1,4 @@
-import type { ExampleWallet, LeaderboardEntry, Report } from '../types'
+import type { ExampleWallet, Leaderboard, LeaderboardEntry, Report, SortKey } from '../types'
 import { isValidAddress, normalizeAddress } from '../lib/format'
 
 /**
@@ -9,9 +9,12 @@ import { isValidAddress, normalizeAddress } from '../lib/format'
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
 
 export class WalletApiError extends Error {
-  constructor(message: string) {
+  readonly code: string | null
+
+  constructor(message: string, code: string | null = null) {
     super(message)
     this.name = 'WalletApiError'
+    this.code = code
   }
 }
 
@@ -29,15 +32,19 @@ async function request<T>(path: string): Promise<T> {
 
   if (!response.ok) {
     let message = `The request failed (${response.status}).`
+    let code: string | null = null
     try {
-      const body = (await response.json()) as { error?: unknown }
+      const body = (await response.json()) as { error?: unknown; code?: unknown }
       if (typeof body.error === 'string' && body.error) {
         message = body.error
+      }
+      if (typeof body.code === 'string' && body.code) {
+        code = body.code
       }
     } catch {
       // Keep the status-based fallback when the body is not JSON.
     }
-    throw new WalletApiError(message)
+    throw new WalletApiError(message, code)
   }
 
   return (await response.json()) as T
@@ -50,11 +57,14 @@ export async function getReport(rawAddress: string): Promise<Report> {
       'That is not a valid Solana address. Use 32–44 base58 characters.',
     )
   }
-  return request<Report>(`/api/wallets/${encodeURIComponent(address)}/report`)
+  return request<Report>(`/api/report/${encodeURIComponent(address)}`)
 }
 
-export function getLeaderboard(): Promise<LeaderboardEntry[]> {
-  return request<LeaderboardEntry[]>('/api/leaderboard')
+export async function getLeaderboard(sort: SortKey = 'score'): Promise<LeaderboardEntry[]> {
+  const body = await request<Leaderboard>(
+    `/api/leaderboard?sort=${encodeURIComponent(sort)}`,
+  )
+  return body.entries
 }
 
 export function getExamples(): Promise<ExampleWallet[]> {

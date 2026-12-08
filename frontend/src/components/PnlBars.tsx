@@ -15,8 +15,8 @@ function barWidth(value: number, max: number): string {
 
 function gapTone(edgeRetained: number | undefined, gap: number): 'good' | 'warn' | 'bad' {
   if (edgeRetained === undefined) return gap >= 0 ? 'good' : 'bad'
-  if (edgeRetained >= 70) return 'good'
-  if (edgeRetained >= 40) return 'warn'
+  if (edgeRetained >= 0.7) return 'good'
+  if (edgeRetained >= 0.4) return 'warn'
   return 'bad'
 }
 
@@ -35,7 +35,9 @@ export function PnlBars({ trader, follower, edgeRetained, className }: PnlBarsPr
         <span className="pnl-bars__eyebrow">Trader vs follower</span>
         <span className={`pnl-bars__gap pnl-bars__gap--${tone}`}>
           {formatSignedUsd(gap)} gap
-          {edgeRetained !== undefined ? ` \u00b7 ${edgeRetained}% kept` : ''}
+          {edgeRetained !== undefined
+            ? ` \u00b7 ${Math.round(edgeRetained * 100)}% kept`
+            : ''}
         </span>
       </div>
 

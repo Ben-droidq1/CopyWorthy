@@ -82,6 +82,8 @@ export interface Trade {
   heldHours: number
   /** Entry notional divided by account equity when the position opened. */
   leverage: number
+  /** Account equity when the position opened, used to size the copy replay. */
+  equityAtOpen: number
   /** True when no usable snapshot was close enough to the open time. */
   leverageEstimated: boolean
 }
@@ -187,6 +189,9 @@ interface ReportBase extends TraderData {
   flags: RedFlag[]
   verdict: string
   copyability: Copyability | null
+  /** Filled when the report is served alongside the leaderboard. */
+  rank?: number | null
+  rankDelta?: number | null
 }
 
 export interface ScoredReport extends ReportBase {
@@ -231,6 +236,13 @@ export interface LeaderboardEntry {
 export interface Leaderboard {
   sort: SortKey
   entries: LeaderboardEntry[]
+}
+
+export interface ExampleWallet {
+  address: string
+  name: string
+  role: string
+  grade: Grade
 }
 
 export function isScoredReport(report: Report | null): report is ScoredReport {

@@ -1,9 +1,11 @@
 interface RankDeltaProps {
-  delta: number
+  delta: number | null | undefined
   className?: string
 }
 
 export function RankDelta({ delta, className }: RankDeltaProps) {
+  if (delta === null || delta === undefined) return null
+
   if (delta === 0) {
     return (
       <span

@@ -7,7 +7,6 @@ import {
   shortAddress,
 } from '../lib/format'
 import {
-  followerPnl,
   formatLeverage,
   sortFlagsBySeverity,
   topFlags,
@@ -51,8 +50,8 @@ export function ReportSummary({
   const visibleFlags = showAllFlags ? sortedFlags : topFlags(report.flags, 2)
   const remainingFlags = Math.max(0, sortedFlags.length - 2)
 
-  const trader = report.stats.pnl30d
-  const follower = followerPnl(report)
+  const trader = report.copyability.traderTotalPnl
+  const follower = report.copyability.followerTotalPnl
   const consistency = Math.round(report.subScores.consistency)
   const leverageTone =
     report.stats.avgLeverage >= 4
@@ -64,7 +63,7 @@ export function ReportSummary({
   const tiles = [
     {
       label: 'Max drawdown',
-      value: formatPct(report.stats.maxDrawdown),
+      value: formatPct(report.stats.maxDrawdown * 100),
       tone: 'warn' as const,
     },
     {
@@ -74,7 +73,7 @@ export function ReportSummary({
     },
     {
       label: 'Win rate',
-      value: `${report.stats.winRate}%`,
+      value: formatPct(report.stats.winRate * 100),
       tone: undefined,
     },
   ]
@@ -95,7 +94,7 @@ export function ReportSummary({
           <p className="rs-eyebrow">
             Wallet report
             <span className="eyebrow__sep" aria-hidden="true">/</span>
-            {variant === 'compare' ? 'Head to head' : '30-day window'}
+            {variant === 'compare' ? 'Head to head' : 'Tracked history'}
           </p>
           <div className="rs-name-row">
             <h2 id={headingId} className="rs-name">
@@ -143,7 +142,7 @@ export function ReportSummary({
           </span>
           <span className="rs-grade__rank">
             {report.rank ? `#${report.rank} on the leaderboard` : 'Unranked wallet'}
-            {report.rankDelta !== null && <RankDelta delta={report.rankDelta} />}
+            <RankDelta delta={report.rankDelta ?? null} />
           </span>
         </div>
       </header>

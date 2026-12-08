@@ -11,6 +11,7 @@
     "preview": "npm run build && npm run start",
     "lint": "npm --prefix frontend run lint",
     "probe": "node scripts/probe.ts",
+    "seed": "node scripts/seed.ts",
     "install:all": "npm --prefix frontend install && npm --prefix backend install"
   }
 }
