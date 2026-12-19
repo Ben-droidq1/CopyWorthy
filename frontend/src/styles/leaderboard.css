@@ -519,17 +519,18 @@
   }
 
   .leaderboard-table {
-    min-width: 790px;
+    min-width: 770px;
   }
 }
 
 @media (max-width: 820px) {
-  .leaderboard-table [data-col='win'] {
+  .leaderboard-table [data-col='win'],
+  .leaderboard-table [data-col='flags'] {
     display: none;
   }
 
   .leaderboard-table {
-    min-width: 690px;
+    min-width: 620px;
   }
 }
 
@@ -582,5 +583,122 @@
 @media (max-width: 440px) {
   .leaderboard-table {
     min-width: 520px;
+  }
+}
+
+/* On phones the table becomes a stack of cards so score and PnL stay visible
+   without a sideways scroll. */
+@media (max-width: 660px) {
+  .leaderboard-table-wrap {
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .leaderboard__scroll {
+    overflow: visible;
+  }
+
+  .leaderboard-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .leaderboard-table thead {
+    display: none;
+  }
+
+  .leaderboard-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .leaderboard-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'rank wallet grade'
+      'check score pnl';
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: rgba(252, 246, 233, 0.55);
+  }
+
+  .leaderboard-table td {
+    display: flex;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .leaderboard__rank {
+    grid-area: rank;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    white-space: normal;
+  }
+
+  .leaderboard__rank .rank-delta {
+    margin-top: 2px;
+  }
+
+  .leaderboard__check {
+    grid-area: check;
+    align-items: center;
+    width: auto;
+    padding: 0 !important;
+  }
+
+  .leaderboard__wallet {
+    grid-area: wallet;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: 20px;
+  }
+
+  .leaderboard__grade {
+    grid-area: grade;
+    justify-content: flex-end;
+    width: auto;
+  }
+
+  .leaderboard__score {
+    grid-area: score;
+    align-items: baseline;
+    gap: 5px;
+    text-align: left;
+  }
+
+  .leaderboard__score::before,
+  .leaderboard__pnl::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+
+  .leaderboard__pnl {
+    grid-area: pnl;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .leaderboard__pnl > span:first-child {
+    font-size: 13px;
+  }
+
+  .leaderboard-wallet__name {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .leaderboard-row:hover {
+    background: var(--paper-bright);
   }
 }
